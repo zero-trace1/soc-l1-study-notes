@@ -1,0 +1,26 @@
+title: Office Application Spawning Script Interpreter
+status: experimental
+description: Office app starting PowerShell, cmd or script hosts (possible malicious macro)
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  condition: selection
+falsepositives:
+  - Legitimate macros or add-ins used by the business
+level: high
+tags:
+  - attack.execution
+  - attack.t1059
